@@ -1,0 +1,61 @@
+<div class="list-container">
+  <h1>List movies</h1>
+  <div *ngIf="carregando()" class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+  </div>
+  <div *ngIf="!carregando()" class="table-container">
+    <table mat-table [dataSource]="filmes()" class="movies-table">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let movie; let i = index">
+          {{ indicePagina() * tamanhoPagina() + i + 1 }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="year">
+        <th mat-header-cell *matHeaderCellDef>Year</th>
+        <td mat-cell *matCellDef="let movie">{{ movie.year }}</td>
+      </ng-container>
+      <ng-container matColumnDef="title">
+        <th mat-header-cell *matHeaderCellDef>Title</th>
+        <td mat-cell *matCellDef="let movie">{{ movie.title }}</td>
+      </ng-container>
+      <ng-container matColumnDef="winner">
+        <th mat-header-cell *matHeaderCellDef>Winner?</th>
+        <td mat-cell *matCellDef="let movie">
+          {{ movie.winner ? 'Yes' : 'No' }}
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="id-filter">
+        <th mat-header-cell *matHeaderCellDef></th>
+      </ng-container>
+      <ng-container matColumnDef="year-filter">
+        <th mat-header-cell *matHeaderCellDef>
+          <mat-form-field appearance="outline" class="filter-field">
+            <input matInput type="number" placeholder="Filter by year" [(ngModel)]="filtroAno"
+              (keyup.enter)="onYearFilterChange()" />
+          </mat-form-field>
+        </th>
+      </ng-container>
+      <ng-container matColumnDef="title-filter">
+        <th mat-header-cell *matHeaderCellDef></th>
+      </ng-container>
+      <ng-container matColumnDef="winner-filter">
+        <th mat-header-cell *matHeaderCellDef>
+          <mat-form-field appearance="outline" class="filter-field">
+            <mat-select [(ngModel)]="filtroVencedor" (ngModelChange)="onWinnerFilterChange()" placeholder="Yes/No">
+              <mat-option value="">All</mat-option>
+              <mat-option value="yes">Yes</mat-option>
+              <mat-option value="no">No</mat-option>
+            </mat-select>
+          </mat-form-field>
+        </th>
+      </ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-header-row *matHeaderRowDef="displayedColumnsFilter" class="filter-row"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+    <mat-paginator [length]="totalElementos()" [pageSize]="15" [pageIndex]="indicePagina()"
+      (page)="onPageChange($event)" showFirstLastButtons>
+    </mat-paginator>
+  </div>
+</div>

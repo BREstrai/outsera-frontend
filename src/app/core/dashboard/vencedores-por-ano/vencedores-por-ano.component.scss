@@ -1,0 +1,30 @@
+.dashboard-card {
+  height: 100%;
+}
+
+.search-section {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+.search-field {
+  flex: 1;
+}
+
+.panel-table {
+  width: 100%;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px 0;
+  color: rgba(0, 0, 0, 0.6);
+}

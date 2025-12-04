@@ -1,0 +1,54 @@
+<mat-card class="dashboard-card">
+  <mat-card-header>
+    <mat-card-title>Producers with longest and shortest interval between wins</mat-card-title>
+  </mat-card-header>
+  <mat-card-content>
+    <div *ngIf="carregando()" class="loading-container">
+      <mat-spinner diameter="40"></mat-spinner>
+    </div>
+    <div *ngIf="!carregando()">
+      <h3 class="subtitle">Maximum</h3>
+      <table mat-table [dataSource]="produtoresMax()" class="panel-table">
+        <ng-container matColumnDef="producer">
+          <th mat-header-cell *matHeaderCellDef>Producer</th>
+          <td mat-cell *matCellDef="let item">{{ item.producer }}</td>
+        </ng-container>
+        <ng-container matColumnDef="interval">
+          <th mat-header-cell *matHeaderCellDef>Interval</th>
+          <td mat-cell *matCellDef="let item">{{ item.interval }}</td>
+        </ng-container>
+        <ng-container matColumnDef="previousWin">
+          <th mat-header-cell *matHeaderCellDef>Previous Year</th>
+          <td mat-cell *matCellDef="let item">{{ item.previousWin }}</td>
+        </ng-container>
+        <ng-container matColumnDef="followingWin">
+          <th mat-header-cell *matHeaderCellDef>Following Year</th>
+          <td mat-cell *matCellDef="let item">{{ item.followingWin }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+      <h3 class="subtitle">Minimum</h3>
+      <table mat-table [dataSource]="produtoresMin()" class="panel-table">
+        <ng-container matColumnDef="producer">
+          <th mat-header-cell *matHeaderCellDef>Producer</th>
+          <td mat-cell *matCellDef="let item">{{ item.producer }}</td>
+        </ng-container>
+        <ng-container matColumnDef="interval">
+          <th mat-header-cell *matHeaderCellDef>Interval</th>
+          <td mat-cell *matCellDef="let item">{{ item.interval }}</td>
+        </ng-container>
+        <ng-container matColumnDef="previousWin">
+          <th mat-header-cell *matHeaderCellDef>Previous Year</th>
+          <td mat-cell *matCellDef="let item">{{ item.previousWin }}</td>
+        </ng-container>
+        <ng-container matColumnDef="followingWin">
+          <th mat-header-cell *matHeaderCellDef>Following Year</th>
+          <td mat-cell *matCellDef="let item">{{ item.followingWin }}</td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </mat-card-content>
+</mat-card>
